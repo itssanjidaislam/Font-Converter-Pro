@@ -1,5 +1,10 @@
 package com.fontconverterpro.presentation.settings
 
+import android.content.Intent
+import android.provider.Settings
+import android.view.inputmethod.InputMethodManager
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -39,6 +44,16 @@ fun SettingsScreen(theme: ThemeMode, onTheme: (ThemeMode) -> Unit, onBack: () ->
                         Text(label, Modifier.padding(start = 12.dp))
                     }
                 }
+            Text("সিস্টেম কিবোর্ড", style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(top = 16.dp))
+            val context = LocalContext.current
+            OutlinedButton(onClick = { context.startActivity(Intent(Settings.ACTION_INPUT_METHOD_SETTINGS)) }) {
+                Text("১. কিবোর্ড চালু করুন")
+            }
+            OutlinedButton(onClick = { context.getSystemService(InputMethodManager::class.java).showInputMethodPicker() }) {
+                Text("২. কিবোর্ড বেছে নিন")
+            }
+            Text("অ্যাপ সম্পর্কে", style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(top = 16.dp))
+            Text("Font Converter Pro: অফলাইন বাংলা টাইপিং ও ফন্ট কনভার্টার।")
             Text("প্রাইভেসি", style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(top = 16.dp))
             Text(
                 "অ্যাপের ইন্টারনেট পারমিশন নেই। আপনি নিজে শেয়ার না করলে কোনো লেখা অ্যাপের বাইরে যায় না। " +
