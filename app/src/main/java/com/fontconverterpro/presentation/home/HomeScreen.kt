@@ -22,6 +22,7 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 
 private data class Feature(val icon: ImageVector, val title: String, val hint: String, val onClick: (() -> Unit)? = null)
@@ -38,6 +39,8 @@ fun HomeScreen(onPhonetic: () -> Unit, onSettings: () -> Unit) {
         Feature(HomeIcons.toBijoy, "Unicode → Bijoy", "প্রেসের জন্য"),
         Feature(HomeIcons.font, "Font Manager", "ফন্ট ও সাইজ"),
     )
+    val context = LocalContext.current
+    val version = context.packageManager.getPackageInfo(context.packageName, 0).versionName
     Scaffold(
         topBar = {
             TopAppBar(
@@ -55,7 +58,7 @@ fun HomeScreen(onPhonetic: () -> Unit, onSettings: () -> Unit) {
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             item(span = { GridItemSpan(maxLineSpan) }) {
-                Text("বাংলা লেখা, সহজে", style = MaterialTheme.typography.bodyLarge)
+                Text("বাংলা লেখা, সহজে · সংস্করণ $version", style = MaterialTheme.typography.bodyLarge)
             }
             items(features) { FeatureCard(it) }
         }
