@@ -2,7 +2,7 @@
 
 অফলাইন বাংলা টাইপিং ও ফন্ট কনভার্টার (Android)।
 
-**অবস্থা: Phase 1 (কাঠামো) + ফোনেটিক ইঞ্জিনের নিয়ম-অংশ (`typing/phonetic`, এখনো স্ক্রিনের সাথে যুক্ত নয়)।** কনভার্টার, কিবোর্ড, ডকুমেন্ট এখনো তৈরি হয়নি।
+**অবস্থা: 0.2.0।** হোম স্ক্রিন, লাইট/ডার্ক থিম ও ফোনেটিক টাইপিং স্ক্রিন আছে। কনভার্টার, কিবোর্ড, ডকুমেন্ট, ফন্ট ও এক্সপোর্ট এখনো তৈরি হয়নি।
 GitHub Actions-এ টেস্ট, debug ও release বিল্ড সফল হয়েছে।
 
 ## বিল্ড (কম্পিউটারে)
@@ -34,6 +34,12 @@ APK: `app/build/outputs/apk/debug/app-debug.apk`
 | `ThemeModeTest.kt` | থিম যুক্তির টেস্ট |
 | `typing/phonetic/PhoneticEngine.kt` | রোমান থেকে বাংলা (নিয়মভিত্তিক) |
 | `PhoneticEngineTest.kt` | ফোনেটিক টেস্ট |
+| `core/preferences/Settings.kt` | থিম পছন্দ DataStore-এ রাখা |
+| `navigation/AppNavigation.kt` | স্ক্রিন বদলানো |
+| `presentation/home/` | ড্যাশবোর্ড ও আইকন |
+| `presentation/phonetic/PhoneticScreen.kt` | ফোনেটিক টাইপিং, কপি, শেয়ার |
+| `presentation/settings/SettingsScreen.kt` | থিম ও প্রাইভেসি |
+| `presentation/common/Common.kt` | পেছনে-বোতামসহ উপরের বার |
 | `.github/workflows/build.yml` | ক্লাউডে APK বিল্ড |
 | `.gitignore` | রিপোতে যা যাবে না |
 | `docs/ARCHITECTURE.md` | পরিকল্পনা (A–I) |
