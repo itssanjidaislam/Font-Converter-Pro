@@ -21,7 +21,7 @@ jobs:
         with:
           api-level: 31
           arch: x86_64
-          script: ./gradlew connectedDebugAndroidTest --stacktrace
+          script: ./gradlew connectedDebugAndroidTest || { adb logcat -d -s AndroidRuntime:E TestRunner:E | tail -60; find app/build/outputs/androidTest-results -name '*.xml' | xargs grep -A20 '<failure' | head -60; exit 1; }
       - name: Publish APK download
         if: github.ref == 'refs/heads/main'
         env:

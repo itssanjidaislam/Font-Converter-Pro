@@ -53,7 +53,7 @@ object BijoyConverter {
     private val decode: Map<String, String> =
         (letters + conjuncts + readOnly).associate { (unicode, bijoy) -> bijoy to unicode }
 
-    private fun isConsonant(c: Char) = c in 'ক'..'হ' || c in "ড়ঢ়য়ৎ"
+    private fun isConsonant(c: Char) = c in 'ক'..'হ' || c in "\u09DC\u09DD\u09DF\u09CE"
 
     fun toUnicode(input: String): Result {
         val unknown = linkedSetOf<Char>()

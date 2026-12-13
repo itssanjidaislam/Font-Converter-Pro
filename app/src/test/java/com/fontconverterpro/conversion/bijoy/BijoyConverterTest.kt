@@ -19,6 +19,12 @@ class BijoyConverterTest {
         "কীভাবে, বাংলা, পৃথিবী, স্বাধীনতা, বিশ্ববিদ্যালয়।", "সর্বোচ্চ কর্তৃপক্ষ ২০২৬", "গুরু চাঁদ বৌমা শৈশব",
     ).forEach { assertEquals(it, BijoyConverter.toUnicode(BijoyConverter.toBijoy(it).text).text) }
 
+    @Test fun nuktaLettersTakePreBaseVowels() {
+        assertEquals("cwo", BijoyConverter.toBijoy("পড়ি").text)
+        assertEquals("cwo", BijoyConverter.toBijoy("পড\u09BCি").text)
+        assertEquals("†q", BijoyConverter.toBijoy("য়ে").text)
+    }
+
     @Test fun unsupportedIsKeptAndReported() {
         val result = BijoyConverter.toBijoy("ৰ ক")
         assertEquals("ৰ K", result.text)
