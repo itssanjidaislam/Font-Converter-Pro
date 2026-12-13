@@ -1,6 +1,12 @@
 package com.fontconverterpro.presentation.home
 
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.size
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.res.painterResource
+import com.fontconverterpro.R
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
@@ -67,7 +73,13 @@ fun HomeScreen(go: (String) -> Unit, create: () -> Unit, open: (Long) -> Unit) {
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             item(span = { GridItemSpan(maxLineSpan) }) {
-                Text("বাংলা লেখা, সহজে · সংস্করণ $version", style = MaterialTheme.typography.bodyLarge)
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Image(painterResource(R.drawable.etc_logo), contentDescription = null, modifier = Modifier.size(52.dp))
+                    Column(Modifier.padding(start = 12.dp)) {
+                        Text("Emam Unique Tech Community", style = MaterialTheme.typography.titleSmall)
+                        Text("বাংলা লেখা, সহজে · সংস্করণ $version", style = MaterialTheme.typography.bodySmall)
+                    }
+                }
             }
             items(features) { FeatureCard(it) }
             if (recent.isNotEmpty()) item(span = { GridItemSpan(maxLineSpan) }) {

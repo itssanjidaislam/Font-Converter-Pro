@@ -10,6 +10,16 @@ jobs:
       - uses: actions/setup-java@v5
         with: { distribution: temurin, java-version: '21' }
       - uses: gradle/actions/setup-gradle@v5
+      - name: Load the release key, if it has been added
+        env:
+          RELEASE_KEYSTORE: ${{ secrets.RELEASE_KEYSTORE }}
+          RELEASE_PASSWORD: ${{ secrets.RELEASE_PASSWORD }}
+        run: |
+          if [ -n "$RELEASE_KEYSTORE" ]; then
+            echo "$RELEASE_KEYSTORE" | base64 -d > "$RUNNER_TEMP/release.p12"
+            echo "KEYSTORE_FILE=$RUNNER_TEMP/release.p12" >> "$GITHUB_ENV"
+            echo "KEYSTORE_PASSWORD=$RELEASE_PASSWORD" >> "$GITHUB_ENV"
+          fi
       - run: ./gradlew testDebugUnitTest assembleDebug assembleRelease --stacktrace
       - name: Enable KVM for the emulator
         run: |
@@ -21,12 +31,14 @@ jobs:
         with:
           api-level: 31
           arch: x86_64
-          script: ./gradlew connectedDebugAndroidTest || { adb logcat -d -s AndroidRuntime:E TestRunner:E | tail -60; find app/build/outputs/androidTest-results -name '*.xml' | xargs grep -A20 '<failure' | head -60; exit 1; }
+          script: |
+            ./gradlew connectedDebugAndroidTest || { adb logcat -d -s AndroidRuntime:E TestRunner:E | tail -60; find app/build/outputs/androidTest-results -name '*.xml' | xargs grep -A20 '<failure' | head -60; exit 1; }
+            adb uninstall com.fontconverterpro; adb install app/build/outputs/apk/release/app-release.apk && adb shell am start -W -n com.fontconverterpro/.MainActivity && sleep 8 && adb shell pidof com.fontconverterpro
       - name: Publish APK download
         if: github.ref == 'refs/heads/main'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          apk="FontConverterPro-build$GITHUB_RUN_NUMBER.apk"
-          cp app/build/outputs/apk/debug/app-debug.apk "$apk"
-          gh release create "build-$GITHUB_RUN_NUMBER" "$apk" --target "$GITHUB_SHA" --title "Test build $GITHUB_RUN_NUMBER" --notes "পরীক্ষামূলক বিল্ড"
+          # The name stays the same, so /releases/latest/download/ is a permanent link.
+          cp app/build/outputs/apk/release/app-release.apk FontConverterPro.apk
+          gh release create "build-$GITHUB_RUN_NUMBER" FontConverterPro.apk --target "$GITHUB_SHA" --title "Font Converter Pro (build $GITHUB_RUN_NUMBER)" --notes "Emam Unique Tech Community"

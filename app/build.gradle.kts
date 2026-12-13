@@ -15,10 +15,13 @@ android {
         applicationId = "com.fontconverterpro"
         minSdk = 23
         targetSdk = 34
-        versionCode = 5
-        versionName = "0.5.0"
+        versionCode = 6
+        versionName = "0.6.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
+
+    // The private release key comes from CI secrets and is never in the repository.
+    val releaseStore = System.getenv("KEYSTORE_FILE")
 
     // Fixed key for test builds only, so a new APK installs over the old one. Not for release.
     signingConfigs {
@@ -28,10 +31,17 @@ android {
             keyAlias = "androiddebugkey"
             keyPassword = "android"
         }
+        if (releaseStore != null) create("release") {
+            storeFile = file(releaseStore)
+            storePassword = System.getenv("KEYSTORE_PASSWORD")
+            keyAlias = "fcp"
+            keyPassword = System.getenv("KEYSTORE_PASSWORD")
+        }
     }
 
     buildTypes {
         release {
+            signingConfig = signingConfigs.findByName("release") ?: signingConfigs.getByName("debug")
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"))

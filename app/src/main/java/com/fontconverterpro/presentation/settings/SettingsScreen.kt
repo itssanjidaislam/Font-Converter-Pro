@@ -1,6 +1,10 @@
 package com.fontconverterpro.presentation.settings
 
 import android.content.Context
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.layout.size
+import androidx.compose.ui.res.painterResource
+import com.fontconverterpro.R
 import android.content.Intent
 import androidx.compose.material3.Switch
 import androidx.compose.runtime.getValue
@@ -70,7 +74,8 @@ fun SettingsScreen(theme: ThemeMode, onTheme: (ThemeMode) -> Unit, go: (String) 
             OutlinedButton(onClick = { go("fonts") }) { Text("ফন্ট ও লেখার সাইজ") }
             Text("লেখা সবসময় নিজে থেকে সেভ হয়। অ্যাপ আনইনস্টল করলে সেগুলো মুছে যায়।")
             Text("অ্যাপ সম্পর্কে", style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(top = 16.dp))
-            Text("Font Converter Pro: অফলাইন বাংলা টাইপিং ও ফন্ট কনভার্টার।")
+            Image(painterResource(R.drawable.etc_logo), contentDescription = null, modifier = Modifier.size(96.dp))
+            Text("Font Converter Pro: অফলাইন বাংলা টাইপিং ও ফন্ট কনভার্টার। সম্পূর্ণ ফ্রি।\nEmam Unique Tech Community")
             Text("প্রাইভেসি", style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(top = 16.dp))
             Text(
                 "অ্যাপের ইন্টারনেট পারমিশন নেই। আপনি নিজে শেয়ার না করলে কোনো লেখা অ্যাপের বাইরে যায় না। " +
