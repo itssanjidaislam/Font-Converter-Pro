@@ -17,6 +17,7 @@ import com.fontconverterpro.presentation.bijoy.BijoyScreen
 import com.fontconverterpro.presentation.documents.DocumentsScreen
 import com.fontconverterpro.presentation.editor.EditorScreen
 import com.fontconverterpro.presentation.fonts.FontsScreen
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
@@ -38,7 +39,8 @@ fun AppNavigation(theme: ThemeMode, onTheme: (ThemeMode) -> Unit, shared: String
     val scope = rememberCoroutineScope()
     val back: () -> Unit = { nav.popBackStack() }
     val go: (String) -> Unit = { nav.navigate(it) { launchSingleTop = true } }
-    val open: (Long) -> Unit = { go("editor/$it") }
+    // Navigation must run on the main thread, also when called after a database suspend.
+    val open: (Long) -> Unit = { id -> scope.launch(Dispatchers.Main.immediate) { nav.navigate("editor/$id") } }
     var incoming by rememberSaveable { mutableStateOf("") }
     fun newDocument(content: String) {
         scope.launch {
