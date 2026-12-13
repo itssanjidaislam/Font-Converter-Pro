@@ -31,7 +31,7 @@ class AppFlowTest {
     }
 
     @Test fun typingShowsBanglaAndBackReturnsHome() {
-        openCard("Phonetic")
+        openCard("ফোনেটিক টাইপিং")
         app.onNodeWithText("ইংরেজি অক্ষরে লিখুন").performTextInput("ami bangla likhi.")
         app.onNodeWithText("আমি বাংলা লিখি।").assertExists()
         app.onNodeWithContentDescription("পেছনে").performClick()
@@ -39,13 +39,13 @@ class AppFlowTest {
     }
 
     @Test fun newDocumentIsSavedAndListed() {
-        openCard("New Document")
+        openCard("নতুন লেখা")
         app.waitUntil(5_000) {
             runCatching { app.onNodeWithText("এখানে লিখুন").assertIsEnabled() }.isSuccess
         }
         app.onNodeWithText("এখানে লিখুন").performTextInput("পরীক্ষার লেখা")
         app.onNodeWithContentDescription("পেছনে").performClick()
-        openCard("Saved Documents")
+        openCard("আমার লেখা")
         app.waitUntil(5_000) {
             app.onAllNodesWithText("পরীক্ষার লেখা").fetchSemanticsNodes().isNotEmpty()
         }

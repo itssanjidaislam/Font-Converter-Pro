@@ -33,6 +33,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import com.fontconverterpro.core.theme.ThemeMode
 import com.fontconverterpro.presentation.common.BackScaffold
+import com.fontconverterpro.presentation.common.CommunityLinks
 
 @Composable
 fun SettingsScreen(theme: ThemeMode, onTheme: (ThemeMode) -> Unit, go: (String) -> Unit, onBack: () -> Unit) {
@@ -76,6 +77,8 @@ fun SettingsScreen(theme: ThemeMode, onTheme: (ThemeMode) -> Unit, go: (String) 
             Text("অ্যাপ সম্পর্কে", style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(top = 16.dp))
             Image(painterResource(R.drawable.etc_logo), contentDescription = null, modifier = Modifier.size(96.dp))
             Text("Font Converter Pro: অফলাইন বাংলা টাইপিং ও ফন্ট কনভার্টার। সম্পূর্ণ ফ্রি।\nEmam Unique Tech Community")
+            Text("আমাদের সাথে থাকুন", style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(top = 16.dp))
+            CommunityLinks()
             Text("প্রাইভেসি", style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(top = 16.dp))
             Text(
                 "অ্যাপের ইন্টারনেট পারমিশন নেই। আপনি নিজে শেয়ার না করলে কোনো লেখা অ্যাপের বাইরে যায় না। " +
