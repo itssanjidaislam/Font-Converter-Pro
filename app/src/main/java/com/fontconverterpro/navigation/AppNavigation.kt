@@ -1,6 +1,13 @@
 package com.fontconverterpro.navigation
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import com.fontconverterpro.presentation.dictionary.DictionaryScreen
+import com.fontconverterpro.presentation.smart.SmartScreen
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.platform.LocalContext
@@ -24,7 +31,7 @@ private const val PHONETIC = "phonetic"
 private const val SETTINGS = "settings"
 
 @Composable
-fun AppNavigation(theme: ThemeMode, onTheme: (ThemeMode) -> Unit) {
+fun AppNavigation(theme: ThemeMode, onTheme: (ThemeMode) -> Unit, shared: String?, onSharedUsed: () -> Unit) {
     val nav = rememberNavController()
     val context = LocalContext.current
     val dao = remember { AppDatabase.get(context) }
@@ -32,16 +39,30 @@ fun AppNavigation(theme: ThemeMode, onTheme: (ThemeMode) -> Unit) {
     val back: () -> Unit = { nav.popBackStack() }
     val go: (String) -> Unit = { nav.navigate(it) { launchSingleTop = true } }
     val open: (Long) -> Unit = { go("editor/$it") }
-    val create: () -> Unit = {
+    var incoming by rememberSaveable { mutableStateOf("") }
+    fun newDocument(content: String) {
         scope.launch {
             val now = System.currentTimeMillis()
-            open(dao.insert(Document(title = "নতুন লেখা", content = "", created = now, updated = now)))
+            val title = content.lineSequence().firstOrNull()?.trim()?.take(30).orEmpty().ifEmpty { "নতুন লেখা" }
+            open(dao.insert(Document(title = title, content = content, created = now, updated = now)))
+        }
+    }
+    val create: () -> Unit = { newDocument("") }
+    // Text shared from another app (ChatGPT, a browser, ...) opens the converter.
+    LaunchedEffect(shared) {
+        if (shared != null) {
+            incoming = shared
+            nav.popBackStack(HOME, inclusive = false)
+            nav.navigate("smart")
+            onSharedUsed()
         }
     }
     NavHost(nav, startDestination = HOME) {
-        composable(HOME) { HomeScreen(go, create, open) }
+        composable(HOME) { HomeScreen({ route -> if (route == "smart") incoming = ""; go(route) }, create, open) }
         composable(PHONETIC) { PhoneticScreen(back) }
-        composable(SETTINGS) { SettingsScreen(theme, onTheme, back) }
+        composable(SETTINGS) { SettingsScreen(theme, onTheme, go, back) }
+        composable("dictionary") { DictionaryScreen(back) }
+        composable("smart") { SmartScreen(incoming, ::newDocument, back) }
         composable("documents") { DocumentsScreen(open, back) }
         composable("fonts") { FontsScreen(back) }
         composable("toUnicode") { BijoyScreen(true, back) }

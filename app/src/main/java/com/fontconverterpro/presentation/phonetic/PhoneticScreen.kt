@@ -33,14 +33,15 @@ import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import com.fontconverterpro.presentation.common.BackScaffold
-import com.fontconverterpro.typing.phonetic.PhoneticEngine
+import com.fontconverterpro.typing.dictionary.Dictionary
 
 @Composable
 fun PhoneticScreen(onBack: () -> Unit) {
     var roman by rememberSaveable { mutableStateOf("") }
-    val bangla = remember(roman) { PhoneticEngine.convert(roman) }
-    val clipboard = LocalClipboardManager.current
     val context = LocalContext.current
+    val words = remember { Dictionary.load(context) }
+    val bangla = remember(roman) { words.convert(roman) }
+    val clipboard = LocalClipboardManager.current
 
     BackScaffold("ফোনেটিক টাইপিং", onBack) { padding ->
         Column(

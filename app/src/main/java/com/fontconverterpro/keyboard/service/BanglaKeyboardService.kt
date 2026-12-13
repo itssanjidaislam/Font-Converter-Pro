@@ -17,6 +17,7 @@ import android.widget.HorizontalScrollView
 import android.widget.LinearLayout
 import android.widget.TextView
 import com.fontconverterpro.keyboard.actions.Composer
+import com.fontconverterpro.typing.dictionary.Dictionary
 
 /** Plain Views for low latency. Nothing typed is stored, logged or sent anywhere. */
 class BanglaKeyboardService : InputMethodService() {
@@ -26,6 +27,7 @@ class BanglaKeyboardService : InputMethodService() {
     private var shift = false
     private var symbols = false
     private var sensitive = false
+    private var vibrate = true
     private var candidateRow: LinearLayout? = null
     private var root: LinearLayout? = null
 
@@ -46,6 +48,11 @@ class BanglaKeyboardService : InputMethodService() {
     override fun onStartInput(info: EditorInfo, restarting: Boolean) {
         super.onStartInput(info, restarting)
         composer.clear()
+        val words = Dictionary.load(this)
+        composer.lookup = words::lookup
+        val prefs = getSharedPreferences("keyboard", MODE_PRIVATE)
+        bangla = prefs.getBoolean("bangla", true)
+        vibrate = prefs.getBoolean("vibrate", true)
         val type = info.inputType
         val variation = type and InputType.TYPE_MASK_VARIATION
         val textClass = type and InputType.TYPE_MASK_CLASS
@@ -140,7 +147,7 @@ class BanglaKeyboardService : InputMethodService() {
             view.setOnTouchListener { v, event ->
                 when (event.actionMasked) {
                     MotionEvent.ACTION_DOWN -> {
-                        v.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP)
+                        tap(v)
                         action()
                         handler.postDelayed(again, 400)
                     }
@@ -150,11 +157,15 @@ class BanglaKeyboardService : InputMethodService() {
             }
         } else {
             view.setOnClickListener {
-                it.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP)
+                tap(it)
                 action()
             }
         }
         row.addView(view, LinearLayout.LayoutParams(0, -1, weight).apply { setMargins(dp(2), dp(3), dp(2), dp(3)) })
+    }
+
+    private fun tap(view: View) {
+        if (vibrate) view.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP)
     }
 
     private fun showCandidates() {

@@ -36,6 +36,7 @@ private data class Feature(val icon: ImageVector, val title: String, val hint: S
 @Composable
 fun HomeScreen(go: (String) -> Unit, create: () -> Unit, open: (Long) -> Unit) {
     val features = listOf(
+        Feature(HomeIcons.toUnicode, "যেকোনো লেখা বদলান", "পেস্ট করুন, নিজে ধরবে") { go("smart") },
         Feature(HomeIcons.phonetic, "Phonetic", "ami → আমি") { go("phonetic") },
         Feature(HomeIcons.newDocument, "New Document", "নতুন লেখা", create),
         Feature(HomeIcons.keyboard, "Bengali Typing", "বাংলা এডিটর", create),
@@ -43,6 +44,7 @@ fun HomeScreen(go: (String) -> Unit, create: () -> Unit, open: (Long) -> Unit) {
         Feature(HomeIcons.toUnicode, "Bijoy → Unicode", "পুরনো লেখা বদলান") { go("toUnicode") },
         Feature(HomeIcons.toBijoy, "Unicode → Bijoy", "প্রেসের জন্য") { go("toBijoy") },
         Feature(HomeIcons.font, "Font Manager", "ফন্ট ও সাইজ") { go("fonts") },
+        Feature(HomeIcons.keyboard, "কিবোর্ড ও সেটিংস", "চালু করুন, থিম, অভিধান") { go("settings") },
     )
     val context = LocalContext.current
     val documents by remember { AppDatabase.get(context).all() }.collectAsState(emptyList())
